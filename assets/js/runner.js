@@ -1,7 +1,7 @@
 /**
- * IVY STUDIO — AESTHETIC POOKIE BUNNY CURSOR COMPANION
- * Follows mouse gently; spawns soft pastel sparkle particles;
- * Sits and cutely sips boba/strawberry when reaching cursor;
+ * IVY STUDIO — BUNNY CURSOR COMPANION
+ * Follows mouse gently; NO trailing particles;
+ * Sits and cutely sips boba/strawberry/matcha when reaching cursor;
  * NO TEXT popups per user instructions.
  */
 
@@ -27,7 +27,6 @@ class PookieBunnyFollower {
     this.animFrame = 0;
     this.isSitting = false;
     this.snackType = 0; // 0: Boba Cup, 1: Strawberry, 2: Iced Matcha
-    this.particles = [];
 
     this.resize();
     window.addEventListener('resize', () => this.resize());
@@ -52,7 +51,6 @@ class PookieBunnyFollower {
       const dy = e.clientY - this.y;
       if (Math.hypot(dx, dy) < 45) {
         this.snackType = (this.snackType + 1) % 3;
-        this.addSparkles(this.x, this.y, 8);
       }
     });
 
@@ -68,22 +66,6 @@ class PookieBunnyFollower {
     this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
   }
 
-  addSparkles(x, y, count = 1) {
-    const emojis = ['✨', '🌸', '💖', '💗', '🎀'];
-    for (let i = 0; i < count; i++) {
-      this.particles.push({
-        x: x + (Math.random() - 0.5) * 24,
-        y: y + (Math.random() - 0.5) * 16,
-        vx: (Math.random() - 0.5) * 1.5,
-        vy: -Math.random() * 1.8 - 0.5,
-        char: emojis[Math.floor(Math.random() * emojis.length)],
-        alpha: 1,
-        size: 11 + Math.random() * 5,
-        life: 0
-      });
-    }
-  }
-
   loop() {
     this.ctx.clearRect(0, 0, this.width, this.height);
 
@@ -91,7 +73,7 @@ class PookieBunnyFollower {
     const dy = this.targetY - this.y;
     const dist = Math.hypot(dx, dy);
 
-    // Smooth gentle easing towards target
+    // Smooth gentle easing towards target (clean, zero trail left behind)
     if (dist > 18) {
       this.isSitting = false;
       const speed = 0.055;
@@ -99,36 +81,12 @@ class PookieBunnyFollower {
       this.y += dy * speed;
       this.isFacingRight = dx > 0;
       this.animFrame += 0.25;
-
-      // Spawn soft pastel sparkles while moving
-      if (Math.random() < 0.25) {
-        this.addSparkles(this.x, this.y + 10, 1);
-      }
     } else {
       this.isSitting = true;
       this.animFrame += 0.06;
     }
 
-    // Update and draw sparkles
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const p = this.particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.life++;
-      p.alpha = Math.max(0, 1 - p.life / 32);
-
-      this.ctx.save();
-      this.ctx.globalAlpha = p.alpha;
-      this.ctx.font = `${p.size}px sans-serif`;
-      this.ctx.fillText(p.char, p.x, p.y);
-      this.ctx.restore();
-
-      if (p.alpha <= 0) {
-        this.particles.splice(i, 1);
-      }
-    }
-
-    // Draw Pookie Bunny
+    // Draw bunny only (no trail / no particles)
     this.drawBunny(this.x, this.y, this.isFacingRight, this.animFrame, this.isSitting);
 
     requestAnimationFrame(this.loop);
@@ -146,21 +104,24 @@ class PookieBunnyFollower {
     const hop = isSitting ? Math.sin(frame * 2) * 1.5 : Math.abs(Math.sin(frame)) * 9;
     ctx.translate(0, -hop);
 
+    const accentPrimary = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#6E9462';
+    const accentDark = getComputedStyle(document.documentElement).getPropertyValue('--accent-dark').trim() || '#4A6E3F';
+
     // Soft Shadow
-    ctx.fillStyle = 'rgba(212, 43, 103, 0.12)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.10)';
     ctx.beginPath();
     ctx.ellipse(0, hop + 24, 18, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Fluffy Tail
-    ctx.fillStyle = '#FFF5F8';
+    ctx.fillStyle = '#FFFFFF';
     ctx.beginPath();
     ctx.arc(-18, 10, 6, 0, Math.PI * 2);
     ctx.fill();
 
     // Bunny Body (Chubby & Soft)
     ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#FAD0DC';
+    ctx.strokeStyle = '#E2E0DC';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.ellipse(0, 8, 17, 15, 0, 0, Math.PI * 2);
@@ -173,7 +134,7 @@ class PookieBunnyFollower {
     ctx.fill();
     ctx.stroke();
 
-    // Bunny Ears (Soft Pink Inner)
+    // Bunny Ears (Soft Inner)
     const earWiggle = Math.sin(frame * 2) * 2;
     // Back Ear
     ctx.fillStyle = '#FFFFFF';
@@ -181,7 +142,7 @@ class PookieBunnyFollower {
     ctx.ellipse(-1, -24 + earWiggle, 4.5, 12, -0.15, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#FFB5D5';
+    ctx.fillStyle = '#EAD7DA';
     ctx.beginPath();
     ctx.ellipse(-1, -24 + earWiggle, 2.5, 8, -0.15, 0, Math.PI * 2);
     ctx.fill();
@@ -192,19 +153,19 @@ class PookieBunnyFollower {
     ctx.ellipse(6, -26 - earWiggle, 5, 13, 0.1, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#FFB5D5';
+    ctx.fillStyle = '#EAD7DA';
     ctx.beginPath();
     ctx.ellipse(6, -26 - earWiggle, 2.8, 9, 0.1, 0, Math.PI * 2);
     ctx.fill();
 
-    // 🎀 Workout Headband with Cute Bow
-    ctx.fillStyle = '#FF5A92';
+    // Workout Headband with Cute Bow (matches active theme cleanly)
+    ctx.fillStyle = accentPrimary;
     ctx.beginPath();
     ctx.roundRect(-4, -13, 20, 4.5, 2);
     ctx.fill();
 
     // Cute Ribbon Bow on Headband
-    ctx.fillStyle = '#FF2E74';
+    ctx.fillStyle = accentDark;
     ctx.beginPath();
     ctx.arc(14, -12, 3.5, 0, Math.PI * 2);
     ctx.fill();
@@ -221,19 +182,19 @@ class PookieBunnyFollower {
     ctx.closePath();
     ctx.fill();
 
-    // Cheeks (Pastel Blush)
-    ctx.fillStyle = 'rgba(255, 111, 163, 0.45)';
+    // Cheeks (Subtle Blush)
+    ctx.fillStyle = 'rgba(218, 165, 175, 0.40)';
     ctx.beginPath();
     ctx.arc(3, -2, 3.5, 0, Math.PI * 2);
     ctx.arc(14, -2, 3.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Eyes (Anime / Pookie Sparkle)
-    ctx.fillStyle = '#3A1E29';
+    // Eyes
+    ctx.fillStyle = '#2B2B2B';
     if (isSitting && Math.sin(frame * 1.5) > 0.85) {
       // Happy blink arc
       ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#3A1E29';
+      ctx.strokeStyle = '#2B2B2B';
       ctx.beginPath();
       ctx.arc(9, -6, 3, Math.PI, 0);
       ctx.stroke();
@@ -249,7 +210,7 @@ class PookieBunnyFollower {
     }
 
     // Cute Tiny Nose
-    ctx.fillStyle = '#FF6FA3';
+    ctx.fillStyle = '#C98A97';
     ctx.beginPath();
     ctx.arc(14, -4, 1.4, 0, Math.PI * 2);
     ctx.fill();

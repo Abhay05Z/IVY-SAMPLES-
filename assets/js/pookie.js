@@ -146,7 +146,8 @@ function initHeroVideo() {
 
 /* --- 1. DYNAMIC THEME SWITCHER --- */
 function initThemeSwitcher() {
-  const savedTheme = localStorage.getItem('ivy-pookie-theme') || 'pookie-rose';
+  const storageKey = 'ivy-studio-theme-v2';
+  const savedTheme = localStorage.getItem(storageKey) || 'matcha-oat';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeButtons(savedTheme);
 
@@ -155,7 +156,7 @@ function initThemeSwitcher() {
       e.preventDefault();
       const theme = btn.getAttribute('data-set-theme');
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('ivy-pookie-theme', theme);
+      localStorage.setItem(storageKey, theme);
       updateThemeButtons(theme);
     });
   });
