@@ -1,359 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="pookie-rose">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photo & Video Gallery | Ivy Studio Jaipur</title>
-  <meta name="description" content="Explore live moments, group Zumba batches, yoga sessions, heavy iron gym floor, and ice bath therapy at Ivy Studio, Trinity Mall, Jaipur.">
+  <title>Aesthetic Moodboard & Video Gallery | Ivy Studio Jaipur</title>
+  <meta name="description" content="Explore our aesthetic moodboard, real @ivy_fitness_studio Instagram snapshots, and live video reels from Ivy Studio, Shastri Nagar, Jaipur.">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23181818'/><text x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%2322C55E'>IVY</text></svg>">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23FF5A92'/><text x='16' y='21' font-family='sans-serif' font-weight='700' font-size='14' text-anchor='middle' fill='%23FFFFFF'>IVY</text></svg>">
+
+  <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Pookie Aesthetic CSS -->
+  <link rel="stylesheet" href="assets/css/aesthetic.css?v=20261226">
 </head>
 <body>
-  <!-- Keyboard accessibility skip link -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Minimized Floating Bottom Center Dock -->
-  
-
-  <!-- Floating Navigation Bar -->
+  <!-- Floating Pookie Navigation -->
   <header>
-    <nav class="nav-floating" aria-label="Main Navigation">
-      <a href="index.html" class="nav-logo">
-        <div class="nav-logo-mark">IV</div>
-        <span class="body-1" style="font-weight: 700;">IVY STUDIO</span>
+    <nav class="nav-floating-pookie" aria-label="Main Navigation">
+      <a href="index.html" class="nav-brand">
+        <span>IVY STUDIO</span>
+        <span class="brand-badge">MOODBOARD</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
-        <li><a href="schedule.html" class="nav-link">Schedule</a></li>
-        <li><a href="index.html#pricing" class="nav-link">Plans</a></li>
-        <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+      <ul class="nav-links-pookie">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rental.html">Studio Rental</a></li>
+        <li><a href="wedding.html">Wedding Dance</a></li>
+        <li><a href="gallery.html" class="active">Moodboard</a></li>
+        <li><a href="schedule.html">Timetable</a></li>
       </ul>
 
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <button type="button" class="btn-primary btn-sm" data-open-booking>
-          <i class="ph ph-ticket"></i>
-          <span>Free Trial Class</span>
-        </button>
-        <button type="button" id="mobile-menu-toggle" class="btn-secondary btn-sm" style="display: none; padding: 8px 10px;" aria-label="Open mobile menu">
-          <i class="ph ph-list" style="font-size: 20px;"></i>
-        </button>
+      <!-- Theme Switcher Pills -->
+      <div class="theme-switch-pills">
+        <button type="button" class="theme-pill-btn active" data-set-theme="pookie-rose" title="Pookie Rose Theme">🎀 Rose</button>
+        <button type="button" class="theme-pill-btn" data-set-theme="matcha-oat" title="Matcha Oat Theme">🍵 Matcha</button>
+        <button type="button" class="theme-pill-btn" data-set-theme="lavender-haze" title="Lavender Haze Theme">☁️ Lilac</button>
+      </div>
+
+      <div>
+        <a href="https://wa.me/918824459354" target="_blank" rel="noopener noreferrer" class="btn-pookie-primary" style="padding: 8px 18px; font-size: 0.85rem;">
+          <i class="ph-bold ph-whatsapp-logo"></i>
+          <span>Say Hi</span>
+        </a>
       </div>
     </nav>
   </header>
 
-  <!-- Mobile Menu Panel -->
-  <div id="mobile-nav-panel" style="display: none; position: fixed; inset: 0; background-color: rgba(24, 24, 24, 0.98); z-index: 250; flex-direction: column; padding: var(--spacing-600) var(--spacing-400); justify-content: space-between;">
-    <div>
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-600);">
-        <div class="nav-logo">
-          <div class="nav-logo-mark">IV</div>
-          <span class="body-1">IVY STUDIO JAIPUR</span>
-        </div>
-        <button id="mobile-nav-close" style="background: none; border: none; color: #fff; font-size: 28px; cursor: pointer;">
-          <i class="ph ph-x"></i>
-        </button>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: var(--spacing-300);">
-        <a href="index.html" class="mobile-nav-link title-1" style="color: var(--text-primary); text-decoration: none;">Studio Home</a>
-        <a href="gallery.html" class="mobile-nav-link title-1" style="color: var(--accent-primary); text-decoration: none;">Photo & Video Gallery</a>
-        <a href="schedule.html" class="mobile-nav-link title-1" style="color: var(--text-primary); text-decoration: none;">Batch Schedule</a>
-        <a href="page-sage.html" class="mobile-nav-link title-1" style="color: #789575; text-decoration: none;">🌿 Sage Yoga Edition</a>
-        <a href="page-neon.html" class="mobile-nav-link title-1" style="color: #F5FF00; text-decoration: none;">⚡ Neon Zumba Edition</a>
-        <a href="page-crimson.html" class="mobile-nav-link title-1" style="color: #FFF0DC; text-decoration: none;">🔥 Crimson Iron Edition</a>
-      </div>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: var(--spacing-200);">
-      <a href="https://wa.me/918824459354" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%; justify-content: center;">
-        <i class="ph-bold ph-whatsapp-logo" style="color: #25D366;"></i>
-        <span>WhatsApp Studio (+91 88244 59354)</span>
-      </a>
-      <button type="button" class="btn-primary" style="width: 100%; justify-content: center;" data-open-booking>
-        <i class="ph ph-ticket"></i>
-        <span>Book Free Trial Class</span>
-      </button>
-    </div>
-  </div>
-
-  <main id="main-content" style="padding-top: 130px; padding-bottom: var(--spacing-900);">
-    <div class="container">
-      <!-- Page Header -->
-      <div style="text-align: center; max-width: 680px; margin: 0 auto var(--spacing-600) auto;">
-        <div style="display: inline-flex; align-items: center; gap: 6px; background-color: var(--surface-primary); border: 1px solid var(--border-primary); padding: 4px 14px; border-radius: var(--radius-full); margin-bottom: var(--spacing-200);">
-          <i class="ph ph-images" style="color: var(--accent-primary);"></i>
-          <span class="caption-1" style="color: var(--text-primary);">Mahima's Trinity Mall, Swej Farm • Studio Visuals</span>
-        </div>
-        <h1 class="heading-2" style="margin-bottom: var(--spacing-200);">
-          Studio Gallery & Moments in Motion
+  <main style="padding-top: 110px; padding-bottom: 100px;">
+    <!-- HERO -->
+    <section style="padding: 40px 0 50px;">
+      <div class="container" style="text-align: center;">
+        <span class="pookie-pill" style="margin-bottom: 14px;">📸 Scrapbook & Film</span>
+        <h1 class="hero-title" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+          The Ivy Studio <span class="serif-italic">Visual Moodboard</span>
         </h1>
-        <p class="body-2" style="color: var(--text-secondary);">
-          Experience the vibrant energy of our Zumba routines, the tranquility of certified yoga flows, heavy barbell lifting, and cold plunge immersion.
+        <p class="section-desc" style="margin-left: auto; margin-right: auto;">
+          Glimpses of daily pilates flows, iced matcha breaks, creator reels, and joyful sangeet rehearsals.
         </p>
       </div>
+    </section>
 
-      <!-- INTERACTIVE PHOTO SLIDER GALLERY -->
-          <!-- LIVE STUDIO VIDEO REELS SECTION -->
-    <section class="section" id="video-reels" style="padding-top: var(--spacing-400); padding-bottom: var(--spacing-600); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+    <!-- LIVE VIDEO REELS SECTION -->
+    <section style="padding-bottom: 60px;">
       <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--spacing-300); margin-bottom: var(--spacing-600);">
-          <div style="max-width: 680px;">
-            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); padding: 4px 10px; border-radius: 9999px; margin-bottom: 10px;">
-              <span style="width: 8px; height: 8px; border-radius: 50%; background: #22C55E; display: inline-block;"></span>
-              <span class="caption-1" style="color: #22C55E; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Live Studio Reels • 3 User-Uploaded Videos</span>
+        <div style="background: var(--bg-page-subtle); border-radius: 28px; padding: 36px; border: 1px solid var(--border-subtle); margin-bottom: 60px;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 28px;">
+            <div>
+              <span class="pookie-pill">🎬 Live Video Reels</span>
+              <h2 class="section-title" style="margin-top: 8px;">Studio Motion & Music</h2>
+              <p style="color: var(--text-secondary); max-width: 580px;">Tap any video reel to play with audio directly on your screen!</p>
             </div>
-            <h2 class="heading-3" style="margin-top: var(--spacing-75); margin-bottom: var(--spacing-100);">
-              Live Video Reels from the Studio Floor
-            </h2>
-            <p class="body-3" style="color: var(--text-secondary);">
-              Watch authentic video moments recorded right on our floor at Mahima's Trinity Mall, Swej Farm. Tap any video to play or unmute!
-            </p>
-          </div>
-          <div>
-            <a href="https://www.instagram.com/ivy_fitness_studio" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="gap: 8px;">
-              <i class="ph-bold ph-instagram-logo" style="color: #E1306C; font-size: 18px;"></i>
-              <span>Follow @ivy_fitness_studio</span>
+            <a href="https://www.instagram.com/ivy_fitness_studio" target="_blank" rel="noopener noreferrer" class="btn-pookie-secondary">
+              <i class="ph-bold ph-instagram-logo" style="color: #E1306C;"></i>
+              <span>@ivy_fitness_studio</span>
             </a>
           </div>
-        </div>
 
-        <!-- 3-Column Video Reels Grid -->
-        <div class="reels-grid">
-          <!-- Video 1: Zumba Dance & Choreography -->
-          <div class="reel-card">
-            <div class="reel-video-wrapper">
-              <video poster="assets/images/thumb_studio_reel_1.jpg" playsinline loop muted controls preload="metadata">
-                <source src="assets/videos/studio_reel_1.mp4" type="video/mp4">
-                <source src="WhatsApp Video 2026-11-19 at 16.43.31.mp4" type="video/mp4">
-              </video>
-              <div class="reel-badge">
-                <i class="ph-fill ph-music-notes"></i>
-                <span>Zumba Floor</span>
+          <div class="reels-grid-pookie">
+            <!-- Video 1 (Real New Studio Class) -->
+            <div class="reel-card-pookie">
+              <div class="reel-video-wrapper">
+                <video poster="assets/images/insta_first_class.jpg" playsinline loop muted controls preload="metadata">
+                  <source src="assets/videos/studio_reel_2.mp4" type="video/mp4">
+                  <source src="WhatsApp Video 2026-11-19 at 16.43.41.mp4" type="video/mp4">
+                </video>
               </div>
-              <button type="button" class="reel-sound-toggle" aria-label="Toggle Reel Audio" title="Toggle Audio">
-                <i class="ph-bold ph-speaker-slash"></i>
-              </button>
+              <div style="padding: 16px 20px;">
+                <span class="pookie-sticker">✨ New Studio Class</span>
+                <h4 style="margin-top: 8px; font-size: 1.05rem;">1st Class at Our New Studio</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">Aerobics, Zumba, Cardio, Yoga & Tabata at Krishnam, Shastri Nagar.</p>
+              </div>
             </div>
-            <div class="reel-info">
-              <div class="reel-title">High-Octane Zumba Dance Session</div>
-              <p class="reel-description">Live batch rhythm and dance cardio led by licensed instructor Sulochana Sharma.</p>
-              <div class="reel-meta-tag">● 38s Batch Video • Trinity Mall Floor</div>
-            </div>
-          </div>
 
-          <!-- Video 2: Strength, Turf & Lifting -->
-          <div class="reel-card">
-            <div class="reel-video-wrapper">
-              <video poster="assets/images/thumb_studio_reel_2.jpg" playsinline loop muted controls preload="metadata">
-                <source src="assets/videos/studio_reel_2.mp4" type="video/mp4">
-                <source src="WhatsApp Video 2026-11-19 at 16.43.41.mp4" type="video/mp4">
-              </video>
-              <div class="reel-badge">
-                <i class="ph-fill ph-barbell"></i>
-                <span>Hardcore Strength</span>
+            <!-- Video 2 (Bachata Workshop) -->
+            <div class="reel-card-pookie">
+              <div class="reel-video-wrapper">
+                <video poster="assets/images/thumb_studio_reel_1.jpg" playsinline loop muted controls preload="metadata">
+                  <source src="assets/videos/studio_reel_1.mp4" type="video/mp4">
+                  <source src="WhatsApp Video 2026-11-19 at 16.43.31.mp4" type="video/mp4">
+                </video>
               </div>
-              <button type="button" class="reel-sound-toggle" aria-label="Toggle Reel Audio" title="Toggle Audio">
-                <i class="ph-bold ph-speaker-slash"></i>
-              </button>
+              <div style="padding: 16px 20px;">
+                <span class="pookie-sticker">💃 Dance Workshop</span>
+                <h4 style="margin-top: 8px; font-size: 1.05rem;">Bachata Choreography (Ft. Girrish)</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">Couple & solo dance workshop vibes inside Ivy Dance & Fitness Studio.</p>
+              </div>
             </div>
-            <div class="reel-info">
-              <div class="reel-title">Heavy Iron & Functional Turf</div>
-              <p class="reel-description">Barbell deadlifts, heavy squats, and athletic conditioning sessions.</p>
-              <div class="reel-meta-tag">● 21s Power Video • Sodala Gym</div>
-            </div>
-          </div>
 
-          <!-- Video 3: Studio Floor & Group Vibes -->
-          <div class="reel-card">
-            <div class="reel-video-wrapper">
-              <video poster="assets/images/thumb_studio_reel_3.jpg" playsinline loop muted controls preload="metadata">
-                <source src="assets/videos/studio_reel_3.mp4" type="video/mp4">
-                <source src="WhatsApp Video 2026-11-19 at 16.44.06.mp4" type="video/mp4">
-              </video>
-              <div class="reel-badge">
-                <i class="ph-fill ph-sparkle"></i>
-                <span>Studio Ambiance</span>
+            <!-- Video 3 (Bachata Highlights) -->
+            <div class="reel-card-pookie">
+              <div class="reel-video-wrapper">
+                <video poster="assets/images/thumb_studio_reel_3.jpg" playsinline loop muted controls preload="metadata">
+                  <source src="assets/videos/studio_reel_3.mp4" type="video/mp4">
+                  <source src="WhatsApp Video 2026-11-19 at 16.44.06.mp4" type="video/mp4">
+                </video>
               </div>
-              <button type="button" class="reel-sound-toggle" aria-label="Toggle Reel Audio" title="Toggle Audio">
-                <i class="ph-bold ph-speaker-slash"></i>
-              </button>
-            </div>
-            <div class="reel-info">
-              <div class="reel-title">Floor Walkthrough & Conditioning</div>
-              <p class="reel-description">Spacious workout atmosphere, mindful mobility, and warm group fitness vibes.</p>
-              <div class="reel-meta-tag">● 43s Tour Video • Swej Farm</div>
+              <div style="padding: 16px 20px;">
+                <span class="pookie-sticker">🎀 Workshop Highlights</span>
+                <h4 style="margin-top: 8px; font-size: 1.05rem;">Bachata Dip & Partner Flow</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">Mashuka song choreography highlights from our Shastri Nagar floor.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-<section style="margin-bottom: var(--spacing-800);">
-        <div id="ivy-photo-slider"></div>
-      </section>
+    <!-- REAL INSTAGRAM FEED SNAPSHOTS -->
+    <section style="padding-bottom: 60px;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 36px;">
+          <span class="pookie-pill">
+            <img src="assets/images/insta_logo.jpg" alt="Ivy Studio" style="width: 18px; height: 18px; border-radius: 50%; object-fit: cover;">
+            <span>Fetched from @ivy_fitness_studio</span>
+          </span>
+          <h2 class="section-title" style="margin-top: 10px;">Live From Our Instagram</h2>
+          <p class="section-desc" style="margin-left: auto; margin-right: auto;">Real class moments, Zumba batches, yoga stretches, and partner workshops straight from our public profile grid.</p>
+        </div>
 
-      <!-- Category Filter Pills -->
-      <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: var(--spacing-600);">
-        <button type="button" class="btn-secondary btn-sm" style="border-color: var(--accent-primary); color: var(--accent-primary);">All Moments</button>
-        <button type="button" class="btn-secondary btn-sm">Zumba Dance</button>
-        <button type="button" class="btn-secondary btn-sm">Classical Yoga</button>
-        <button type="button" class="btn-secondary btn-sm">Heavy Gym</button>
-        <button type="button" class="btn-secondary btn-sm">Ice Bath Recovery</button>
-        <button type="button" class="btn-secondary btn-sm">Events & Garba</button>
+        <div class="insta-grid-pookie">
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DdUMdltye0H/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(-1.5deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_first_class.jpg" alt="1st Class at our New Studio">
+            </div>
+            <div class="polaroid-caption">1st class at our new studio ✨</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/Dg48TkDSKTo/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(2deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_best_group.jpg" alt="Best dance fitness group in Jaipur">
+            </div>
+            <div class="polaroid-caption">best dance group in Jaipur 💃</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DgwSvrAxXHd/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(-2deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_dance_more.jpg" alt="Dance More, Smile More">
+            </div>
+            <div class="polaroid-caption">dance more, smile more! 💞</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DgjfcqDRvUV/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(1.5deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_dance_class.jpg" alt="Dance fitness class">
+            </div>
+            <div class="polaroid-caption">dance fitness class 🌸</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/Dgg0HfORgQi/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(-2.5deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_pokito_zumba.jpg" alt="POKITO Zumba">
+            </div>
+            <div class="polaroid-caption">POKITO Zumba energy 🎀</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DgZPyoRyFi5/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(2.5deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_yoga_selflove.jpg" alt="Flexibility, strength and self-love yoga">
+            </div>
+            <div class="polaroid-caption">flexibility & self-love 🧘‍♀️</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DgWd-uYSATU/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(-1deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_happy_place.jpg" alt="POV: You found your happy place">
+            </div>
+            <div class="polaroid-caption">found your happy place 💗</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DgNALRsyB7l/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(2deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_bachata_couple.jpg" alt="Bachata Dance Workshop">
+            </div>
+            <div class="polaroid-caption">bachata workshop nights 🕺</div>
+          </a>
+
+          <a href="https://www.instagram.com/ivy_fitness_studio/reel/DgKXCsoS5YV/" target="_blank" rel="noopener noreferrer" class="polaroid-card" style="transform: rotate(-2deg); text-decoration: none;">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/insta_save_reel.jpg" alt="Save this reel mirror pose">
+            </div>
+            <div class="polaroid-caption">bestie mirror pose ✨</div>
+          </a>
+        </div>
       </div>
+    </section>
 
-      <!-- Photo Grid Showcase (One-By-One Scroll Cascades) -->
-      <div class="scroll-cascade-container" style="margin-bottom: var(--spacing-800);">
-        <div class="card-flat scroll-cascade-item hover-lift" style="padding: 0; overflow: hidden;">
-          <img src="assets/images/dance_group.jpg" alt="Zumba group choreography" style="width: 100%; height: 260px; object-fit: cover;">
-          <div style="padding: var(--spacing-300);">
-            <span class="caption-3" style="color: var(--accent-primary);">Zumba Batch</span>
-            <h3 class="title-2" style="margin-top: 4px;">Energy & Rhythm Community</h3>
-            <p class="caption-2" style="margin-top: 4px;">Morning 6:00 AM & 8:00 AM group dance session.</p>
-          </div>
+    <!-- POLAROID SCRAPBOOK GRID -->
+    <section style="padding-bottom: 60px;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 36px;">
+          <span class="pookie-pill">💌 Moments in Film</span>
+          <h2 class="section-title">The Pookie Aesthetic Wall</h2>
         </div>
 
-        <div class="card-flat scroll-cascade-item hover-lift" style="padding: 0; overflow: hidden;">
-          <img src="assets/images/yoga_asana.jpg" alt="Yoga asana practice" style="width: 100%; height: 260px; object-fit: cover;">
-          <div style="padding: var(--spacing-300);">
-            <span class="caption-3" style="color: var(--accent-primary);">Classical Yoga</span>
-            <h3 class="title-2" style="margin-top: 4px;">Morning Spinal Alignment</h3>
-            <p class="caption-2" style="margin-top: 4px;">Mindful flexibility and pranayama with certified faculty.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;">
+          <!-- 1 -->
+          <div class="polaroid-card" style="transform: rotate(-2deg);">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/girly_pilates_mat.jpg" alt="Morning Mat Pilates">
+            </div>
+            <div class="polaroid-caption">morning mat pilates ✨</div>
           </div>
-        </div>
 
-        <div class="card-flat scroll-cascade-item hover-lift" style="padding: 0; overflow: hidden;">
-          <img src="assets/images/strength_training.jpg" alt="Gym strength training" style="width: 100%; height: 260px; object-fit: cover;">
-          <div style="padding: var(--spacing-300);">
-            <span class="caption-3" style="color: var(--accent-primary);">Heavy Iron</span>
-            <h3 class="title-2" style="margin-top: 4px;">Olympic Barbell Platforms</h3>
-            <p class="caption-2" style="margin-top: 4px;">Squats, deadlifts, and heavy dumbbell stations.</p>
+          <!-- 2 -->
+          <div class="polaroid-card" style="transform: rotate(3deg);">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/matcha_aesthetic.jpg" alt="Iced Matcha Break">
+            </div>
+            <div class="polaroid-caption">iced matcha mornings 🍵</div>
           </div>
-        </div>
 
-        <div class="card-flat scroll-cascade-item hover-lift" style="padding: 0; overflow: hidden;">
-          <img src="assets/images/ice_bath_recovery.jpg" alt="Cold plunge therapy" style="width: 100%; height: 260px; object-fit: cover;">
-          <div style="padding: var(--spacing-300);">
-            <span class="caption-3" style="color: var(--accent-primary);">Recovery Suite</span>
-            <h3 class="title-2" style="margin-top: 4px;">Chilled Ice Bath Immersion</h3>
-            <p class="caption-2" style="margin-top: 4px;">Flushing lactic acid and boosting athletic recovery.</p>
+          <!-- 3 -->
+          <div class="polaroid-card" style="transform: rotate(-3deg);">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/pilates_reformer_aesthetic.jpg" alt="Reformer Pilates">
+            </div>
+            <div class="polaroid-caption">reformer princess mode 🩰</div>
           </div>
-        </div>
 
-        <div class="card-flat scroll-cascade-item hover-lift" style="padding: 0; overflow: hidden;">
-          <img src="assets/images/kettlebell_conditioning.jpg" alt="Stepper HIIT drill" style="width: 100%; height: 260px; object-fit: cover;">
-          <div style="padding: var(--spacing-300);">
-            <span class="caption-3" style="color: var(--accent-primary);">Functional HIIT</span>
-            <h3 class="title-2" style="margin-top: 4px;">Stepper & Stability Ball Drills</h3>
-            <p class="caption-2" style="margin-top: 4px;">Core balance and high cadence calorie torching.</p>
+          <!-- 4 -->
+          <div class="polaroid-card" style="transform: rotate(2deg);">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/girl_gang_dance.jpg" alt="Girl Gang Dance">
+            </div>
+            <div class="polaroid-caption">post-dance high dopamine 💖</div>
           </div>
-        </div>
 
-        <div class="card-flat scroll-cascade-item hover-lift" style="padding: 0; overflow: hidden;">
-          <img src="assets/images/studio_ambiance.jpg" alt="Trinity mall studio tour" style="width: 100%; height: 260px; object-fit: cover;">
-          <div style="padding: var(--spacing-300);">
-            <span class="caption-3" style="color: var(--accent-primary);">Trinity Mall</span>
-            <h3 class="title-2" style="margin-top: 4px;">2nd Floor Facility Ambiance</h3>
-            <p class="caption-2" style="margin-top: 4px;">Mirror studio, wooden dance floor, and rubber gym pads.</p>
+          <!-- 5 -->
+          <div class="polaroid-card" style="transform: rotate(-1deg);">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/creator_mirror_room.jpg" alt="Aesthetic Mirror Room">
+            </div>
+            <div class="polaroid-caption">golden hour mirror selfie 🪞</div>
+          </div>
+
+          <!-- 6 -->
+          <div class="polaroid-card" style="transform: rotate(4deg);">
+            <div class="washi-tape"></div>
+            <div class="polaroid-img-wrapper">
+              <img src="assets/images/wedding_couple_dance.jpg" alt="Wedding Duet">
+            </div>
+            <div class="polaroid-caption">fairytale sangeet rehearsal 💍</div>
           </div>
         </div>
       </div>
-
-      <!-- Direct Studio Invite Banner -->
-      <div class="card-flat" style="text-align: center; padding: var(--spacing-600); background-color: var(--surface-subtle); border-color: var(--accent-primary);">
-        <h2 class="heading-3" style="margin-bottom: var(--spacing-100);">Ready to be in our next gallery capture?</h2>
-        <p class="body-2" style="color: var(--text-secondary); max-width: 540px; margin: 0 auto var(--spacing-300) auto;">
-          Book a complimentary 1st class trial at Mahima's Trinity Mall, Swej Farm, Sodala, Jaipur.
-        </p>
-        <button type="button" class="btn-primary" data-open-booking>
-          <i class="ph ph-ticket"></i>
-          <span>Claim Free Trial Pass</span>
-        </button>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer" style="padding-bottom: 90px;">
-    <div class="container" style="text-align: center;">
-      <p class="body-1" style="margin-bottom: var(--spacing-100);">IVY STUDIO — DANCE & FITNESS JAIPUR</p>
-      <p class="caption-1" style="color: var(--text-secondary); margin-bottom: var(--spacing-200);">2nd Floor, Mahima's Trinity Mall, Swej Farm, Sodala, Jaipur • WhatsApp +91 88244 59354</p>
-      <p class="caption-2" style="color: var(--text-subtle);">Follow our daily reels on Instagram: @ivy_fitness_studio</p>
-    </div>
-  </footer>
-
-  <!-- BOOKING MODAL -->
-  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <button type="button" class="modal-close" data-close-booking><i class="ph ph-x"></i></button>
-      <span class="caption-1" style="color: var(--accent-primary); text-transform: uppercase;">Jaipur Studio Trial</span>
-      <h3 class="title-1" style="margin-top: var(--spacing-50);">Book Free Trial Class</h3>
-      <p class="caption-1" style="margin-bottom: var(--spacing-300);">Trinity Mall Studio • Complimentary 1st Class</p>
-      
-      <form id="booking-form">
-        <input type="hidden" id="booking-slot-input" value="Gallery Visitor Trial">
-        <div class="form-group">
-          <label class="form-label">Full Name *</label>
-          <input type="text" id="field-name" class="form-input" placeholder="e.g. Priya Sharma" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">WhatsApp Mobile Number *</label>
-          <input type="tel" id="field-phone" class="form-input" placeholder="10-digit number" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address *</label>
-          <input type="email" id="field-email" class="form-input" placeholder="priya@example.com" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Workout Interest *</label>
-          <select id="field-goal" class="form-select" required>
-            <option value="zumba">Zumba Dance Fitness</option>
-            <option value="yoga">Classical & Power Yoga</option>
-            <option value="gym">Heavy Gym & Weight Lifting</option>
-            <option value="recovery">Ice Bath Cryo Recovery</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px 14px;">Confirm Free Pass</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast">
-    <i class="ph-fill ph-check-circle" style="color: var(--accent-primary); font-size: 24px;"></i>
-    <div>
-      <p class="body-1" style="font-size: var(--text-sm);">Trial Booked Successfully</p>
-      <p id="toast-text" class="caption-2" style="color: var(--text-secondary);"></p>
-    </div>
-  </div>
-
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/runner.js"></script>
-  <script src="assets/js/gallery.js"></script>
-
   <!-- Bottom-Left: Portal & Palette Dock -->
-  <nav id="bottom-dock-left" class="bottom-dock-left" aria-label="Portal & Palette Switcher" style="position: fixed !important; bottom: 18px !important; left: 18px !important; right: auto !important; top: auto !important; transform: none !important; z-index: 99999 !important; display: flex !important; align-items: center !important; gap: 6px !important; background-color: rgba(18, 18, 18, 0.94) !important; border: 1px solid rgba(255, 255, 255, 0.20) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; padding: 5px 8px !important; border-radius: 9999px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important; max-width: calc(100vw - 130px) !important; overflow-x: auto !important; scrollbar-width: none !important; user-select: none !important;">
-    <a href="index.html" class="dock-pill" title="Main Studio Portal" style="display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 9999px !important; font-size: 11px !important; font-weight: 600 !important; text-decoration: none !important; white-space: nowrap !important; color: #E5E7EB !important; background: transparent !important; transition: all 0.2s ease !important;">🏠 Portal</a>
-    <span class="dock-divider" style="width: 1px !important; height: 14px !important; background-color: rgba(255, 255, 255, 0.22) !important; display: inline-block !important; flex-shrink: 0 !important;"></span>
-    <a href="page-sage.html" class="dock-pill" title="Pale Sage & Forest Sage Edition" style="display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 9999px !important; font-size: 11px !important; font-weight: 600 !important; text-decoration: none !important; white-space: nowrap !important; color: #E5E7EB !important; background: transparent !important; transition: all 0.2s ease !important;">🌿 Sage</a>
-    <a href="page-neon.html" class="dock-pill" title="Vibrant Neon Yellow & Electric Blue Edition" style="display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 9999px !important; font-size: 11px !important; font-weight: 600 !important; text-decoration: none !important; white-space: nowrap !important; color: #E5E7EB !important; background: transparent !important; transition: all 0.2s ease !important;">⚡ Neon</a>
-    <a href="page-crimson.html" class="dock-pill" title="Deep Crimson Burgundy & Warm Ivory Edition" style="display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 9999px !important; font-size: 11px !important; font-weight: 600 !important; text-decoration: none !important; white-space: nowrap !important; color: #E5E7EB !important; background: transparent !important; transition: all 0.2s ease !important;">🔥 Crimson</a>
-    <span class="dock-divider" style="width: 1px !important; height: 14px !important; background-color: rgba(255, 255, 255, 0.22) !important; display: inline-block !important; flex-shrink: 0 !important;"></span>
-    <a href="gallery.html" class="dock-pill active-gallery" title="Photo & Video Gallery" style="display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 9999px !important; font-size: 11px !important; font-weight: 700 !important; text-decoration: none !important; white-space: nowrap !important; background-color: #3B82F6 !important; color: #FFFFFF !important; transition: all 0.2s ease !important;">📸 Gallery</a>
-    <a href="schedule.html" class="dock-pill" title="Batch Timetable & Schedule" style="display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 9999px !important; font-size: 11px !important; font-weight: 600 !important; text-decoration: none !important; white-space: nowrap !important; color: #E5E7EB !important; background: transparent !important; transition: all 0.2s ease !important;">📅 Batches</a>
+  <nav id="bottom-dock-left" class="bottom-dock-left" aria-label="Portal & Palette Switcher" style="position: fixed !important; bottom: 18px !important; left: 18px !important; z-index: 99999 !important; display: flex !important; align-items: center !important; gap: 6px !important; background: var(--dock-bg) !important; border: 1.5px solid var(--dock-border) !important; backdrop-filter: blur(16px) !important; padding: 6px 10px !important; border-radius: 9999px !important; box-shadow: var(--shadow-lg) !important;">
+    <a href="index.html" class="dock-pill" title="Pookie Home">🏠 Home</a>
+    <span style="width: 1px; height: 14px; background: var(--border-subtle); display: inline-block;"></span>
+    <a href="rental.html" class="dock-pill" title="Studio Space Rental">🩰 Space Rental</a>
+    <a href="wedding.html" class="dock-pill" title="Wedding Sangeet Choreography">💍 Wedding Dance</a>
+    <span style="width: 1px; height: 14px; background: var(--border-subtle); display: inline-block;"></span>
+    <a href="gallery.html" class="dock-pill active" title="Moodboard Gallery">📸 Moodboard</a>
+    <a href="schedule.html" class="dock-pill" title="Class Batches">📅 Batches</a>
   </nav>
 
   <!-- Bottom-Right: Floating WhatsApp & Instagram Buttons -->
-  <div id="floating-social-right" class="floating-social-right" aria-label="Social Quick Connect" style="position: fixed !important; bottom: 18px !important; right: 18px !important; left: auto !important; top: auto !important; transform: none !important; z-index: 99999 !important; display: flex !important; align-items: center !important; gap: 10px !important;">
-    <a href="https://wa.me/918824459354" target="_blank" rel="noopener noreferrer" class="social-bubble bubble-whatsapp" title="WhatsApp Studio (+91 88244 59354)" aria-label="Chat on WhatsApp" style="width: 48px !important; height: 48px !important; border-radius: 9999px !important; background-color: #25D366 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; color: #FFFFFF !important; font-size: 24px !important; text-decoration: none !important; border: 2px solid rgba(255, 255, 255, 0.9) !important; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45) !important; transition: transform 0.25s ease, box-shadow 0.25s ease !important; position: relative !important;">
-      <i class="ph-bold ph-whatsapp-logo" style="font-size: 26px;"></i>
-      <span class="tooltip" style="position: absolute !important; bottom: 58px !important; right: 0 !important; background-color: rgba(18, 18, 18, 0.95) !important; color: #FFFFFF !important; padding: 4px 10px !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 600 !important; white-space: nowrap !important; pointer-events: none !important; border: 1px solid rgba(255, 255, 255, 0.18) !important;">WhatsApp Studio</span>
+  <div id="floating-social-right" class="floating-social-right" aria-label="Social Quick Connect" style="position: fixed !important; bottom: 18px !important; right: 18px !important; z-index: 99999 !important; display: flex !important; align-items: center !important; gap: 10px !important;">
+    <a href="https://wa.me/918824459354" target="_blank" rel="noopener noreferrer" class="social-bubble bubble-whatsapp" title="WhatsApp Studio (+91 88244 59354)" aria-label="Chat on WhatsApp">
+      <i class="ph-bold ph-whatsapp-logo"></i>
+      <span class="tooltip">WhatsApp Studio</span>
     </a>
-    <a href="https://www.instagram.com/ivy_fitness_studio" target="_blank" rel="noopener noreferrer" class="social-bubble bubble-instagram" title="Instagram @ivy_fitness_studio" aria-label="Follow on Instagram" style="width: 48px !important; height: 48px !important; border-radius: 9999px !important; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; color: #FFFFFF !important; font-size: 24px !important; text-decoration: none !important; border: 2px solid rgba(255, 255, 255, 0.9) !important; box-shadow: 0 8px 24px rgba(220, 39, 67, 0.45) !important; transition: transform 0.25s ease, box-shadow 0.25s ease !important; position: relative !important;">
-      <i class="ph-bold ph-instagram-logo" style="font-size: 26px;"></i>
-      <span class="tooltip" style="position: absolute !important; bottom: 58px !important; right: 0 !important; background-color: rgba(18, 18, 18, 0.95) !important; color: #FFFFFF !important; padding: 4px 10px !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 600 !important; white-space: nowrap !important; pointer-events: none !important; border: 1px solid rgba(255, 255, 255, 0.18) !important;">Instagram @ivy_fitness_studio</span>
+    <a href="https://www.instagram.com/ivy_fitness_studio" target="_blank" rel="noopener noreferrer" class="social-bubble bubble-instagram" title="Instagram @ivy_fitness_studio" aria-label="Follow on Instagram">
+      <i class="ph-bold ph-instagram-logo"></i>
+      <span class="tooltip">Instagram @ivy_fitness_studio</span>
     </a>
   </div>
+
+  <script src="assets/js/pookie.js?v=20261222"></script>
+  <script src="assets/js/runner.js?v=20261222"></script>
 </body>
 </html>
